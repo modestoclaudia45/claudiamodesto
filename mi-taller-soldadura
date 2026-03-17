@@ -1,0 +1,234 @@
+<div style="text-align: center; margin-bottom: 20px;">
+    <div style="display: inline-block; background: var(--primary); color: white; padding: 15px 25px; border-radius: 10px; border-bottom: 5px solid var(--accent);">
+        <span style="font-size: 40px; font-weight: 900; letter-spacing: -2px;">RM</span>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 2px;">Soldadura Especializada</div>
+    </div>
+    <h2 style="color: var(--primary); margin-top: 10px;">Reparación de Mangueras Inox</h2>
+</div> 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión: Soldadura e Inox</title>
+    <style>
+        :root { 
+            --primary: #2c3e50; 
+            --accent: #e67e22; 
+            --light: #f4f7f6; 
+            --whatsapp: #25d366;
+            --excel: #1f7244;
+            --pend: #f1c40f;
+            --proc: #3498db;
+            --term: #9b59b6;
+            --pago: #27ae60;
+        }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--light); margin: 0; padding: 15px; }
+        .container { max-width: 1100px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        h1 { color: var(--primary); text-align: center; border-bottom: 3px solid var(--accent); padding-bottom: 10px; }
+        
+        .tabs { display: flex; gap: 5px; margin-bottom: 25px; background: #eee; padding: 5px; border-radius: 8px; }
+        .tab-btn { flex: 1; padding: 12px; cursor: pointer; border: none; background: transparent; font-weight: bold; border-radius: 6px; }
+        .tab-btn.active { background: white; color: var(--accent); box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+        .section { display: none; }
+        .section.active { display: block; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .full-width { grid-column: span 2; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 16px; }
+        
+        .btn-group { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+        .main-btn { flex: 1; background: var(--primary); color: white; border: none; padding: 15px; cursor: pointer; font-weight: bold; border-radius: 6px; min-width: 200px; }
+        .whatsapp-btn { flex: 1; background: var(--whatsapp); color: white; border: none; padding: 15px; cursor: pointer; font-weight: bold; border-radius: 6px; text-decoration: none; text-align: center; min-width: 200px; }
+        .excel-btn { background: var(--excel); color: white; border: none; padding: 10px 20px; cursor: pointer; font-weight: bold; border-radius: 6px; margin-bottom: 15px; }
+
+        .table-container { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 5px; min-width: 900px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: var(--primary); color: white; }
+
+        .badge { padding: 4px 8px; border-radius: 4px; color: white; font-size: 11px; font-weight: bold; text-transform: uppercase; }
+        .bg-pendiente { background: var(--pend); color: #333; }
+        .bg-proceso { background: var(--proc); }
+        .bg-terminado { background: var(--term); }
+        .bg-pagado { background: var(--pago); }
+
+        .status-select { padding: 5px; border-radius: 4px; border: 1px solid #ccc; font-size: 13px; margin-bottom: 5px; display: block; }
+        .delete-btn { color: #e74c3c; cursor: pointer; border: none; background: none; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Reparación Inox & Soldadura</h1>
+    
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(event, 'cliente')">Presupuesto / Nuevo</button>
+        <button class="tab-btn" onclick="switchTab(event, 'admin')">Historial & Control</button>
+    </div>
+
+    <div id="cliente" class="section active">
+        <form id="formPresupuesto">
+            <div class="form-grid">
+                <input type="text" id="nombre" placeholder="Nombre del Cliente" required>
+                <input type="tel" id="contacto" placeholder="WhatsApp" required>
+                <input type="email" id="correo" placeholder="Correo Electrónico">
+                <select id="servicio" required>
+                    <option value="">Tipo de Trabajo...</option>
+                    <option value="Manguera Inox">Manguera Inox</option>
+                    <option value="MIG">Soldadura MIG</option>
+                    <option value="TIG">Soldadura TIG</option>
+                    <option value="Oxiacetilénica">Soldadura Oxiacetilénica</option>
+                </select>
+                <div class="full-width"><input type="text" id="direccion" placeholder="Dirección / Ubicación"></div>
+                <div class="full-width"><textarea id="descripcion" rows="3" placeholder="Detalles técnicos del trabajo..."></textarea></div>
+            </div>
+            
+            <div class="btn-group">
+                <button type="submit" class="main-btn">Guardar Internamente</button>
+                <button type="button" onclick="enviarWhatsApp()" class="whatsapp-btn">Enviar por WhatsApp</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="admin" class="section">
+        <button class="excel-btn" onclick="exportarExcel()">📊 Descargar Reporte Excel (.csv)</button>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>Servicio</th>
+                        <th>Detalles</th>
+                        <th>Estado</th>
+                        <th>Borrar</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaCuerpo"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- CONFIGURACIÓN ---
+    const MI_TELEFONO = "5491122334455"; // Reemplaza con tu número
+
+    function switchTab(evt, tabId) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        evt.currentTarget.classList.add('active');
+        if(tabId === 'admin') renderTabla();
+    }
+
+    const form = document.getElementById('formPresupuesto');
+    let registros = JSON.parse(localStorage.getItem('datos_soldadura')) || [];
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        guardarLocal();
+        alert('Trabajo registrado correctamente.');
+        form.reset();
+    });
+
+    function guardarLocal() {
+        const nuevo = {
+            id: Date.now(),
+            fecha: new Date().toLocaleDateString(),
+            nombre: document.getElementById('nombre').value,
+            contacto: document.getElementById('contacto').value,
+            servicio: document.getElementById('servicio').value,
+            direccion: document.getElementById('direccion').value,
+            descripcion: document.getElementById('descripcion').value,
+            estado: 'Pendiente'
+        };
+        registros.push(nuevo);
+        localStorage.setItem('datos_soldadura', JSON.stringify(registros));
+    }
+
+    function enviarWhatsApp() {
+        const nombre = document.getElementById('nombre').value;
+        const servicio = document.getElementById('servicio').value;
+        if(!nombre || !servicio) return alert("Por favor, llena nombre y servicio.");
+        
+        guardarLocal();
+        const mensaje = `*REPARACIÓN DE MANGUERAS E INOX*\n\n` +
+                        `*Cliente:* ${nombre}\n` +
+                        `*Servicio:* ${servicio}\n` +
+                        `*Detalle:* ${document.getElementById('descripcion').value}\n` +
+                        `*Dirección:* ${document.getElementById('direccion').value}`;
+        
+        window.open(`https://wa.me/${MI_TELEFONO}?text=${encodeURIComponent(mensaje)}`, '_blank');
+        form.reset();
+    }
+
+    function actualizarEstado(id, nuevoEstado) {
+        registros = registros.map(t => t.id === id ? {...t, estado: nuevoEstado} : t);
+        localStorage.setItem('datos_soldadura', JSON.stringify(registros));
+        renderTabla();
+    }
+
+    function eliminarRegistro(id) {
+        if(confirm("¿Estás seguro de eliminar este registro?")) {
+            registros = registros.filter(t => t.id !== id);
+            localStorage.setItem('datos_soldadura', JSON.stringify(registros));
+            renderTabla();
+        }
+    }
+
+    function renderTabla() {
+        const tabla = document.getElementById('tablaCuerpo');
+        tabla.innerHTML = '';
+        
+        registros.slice().reverse().forEach(t => {
+            const statusSlug = t.estado.toLowerCase().replace(/\s+/g, '');
+            const badgeColor = statusSlug === 'enproceso' ? 'proceso' : statusSlug;
+            
+            tabla.innerHTML += `
+                <tr>
+                    <td>${t.fecha}</td>
+                    <td><b>${t.nombre}</b><br><small>${t.contacto}</small></td>
+                    <td>${t.servicio}</td>
+                    <td><small>${t.descripcion || 'Sin detalle'}</small></td>
+                    <td>
+                        <select class="status-select" onchange="actualizarEstado(${t.id}, this.value)">
+                            <option value="Pendiente" ${t.estado==='Pendiente'?'selected':''}>Pendiente</option>
+                            <option value="En Proceso" ${t.estado==='En Proceso'?'selected':''}>En Proceso</option>
+                            <option value="Terminado" ${t.estado==='Terminado'?'selected':''}>Terminado</option>
+                            <option value="Pagado" ${t.estado==='Pagado'?'selected':''}>Pagado</option>
+                        </select>
+                        <span class="badge bg-${badgeColor}">${t.estado}</span>
+                    </td>
+                    <td style="text-align:center">
+                        <button class="delete-btn" onclick="eliminarRegistro(${t.id})">🗑️</button>
+                    </td>
+                </tr>`;
+        });
+    }
+
+    function exportarExcel() {
+        if(registros.length === 0) return alert("No hay datos para exportar.");
+        
+        let csvContent = "data:text/csv;charset=utf-8,";
+        csvContent += "Fecha,Cliente,Contacto,Servicio,Direccion,Estado,Descripcion\n";
+        
+        registros.forEach(t => {
+            let fila = `${t.fecha},${t.nombre},${t.contacto},${t.servicio},${t.direccion},${t.estado},${t.descripcion}`;
+            csvContent += fila + "\n";
+        });
+
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", "reporte_trabajos_soldadura.csv");
+        document.body.appendChild(link);
+        link.click();
+    }
+</script>
+
+</body>
+</html>
